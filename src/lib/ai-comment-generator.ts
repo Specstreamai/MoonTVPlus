@@ -1,4 +1,5 @@
 import { callParallelSearch, createSearchContext } from '@/lib/parallel-search';
+import { searchSpecStream } from '@/lib/specstream-search';
 import { getWebSearchProvider } from '@/lib/web-search-config';
 // AI评论生成核心逻辑
 
@@ -45,10 +46,11 @@ interface GenerateCommentsParams {
     MaxContext?: number;
     CompressThreshold?: number;
     EnableWebSearch?: boolean;
-    WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing';
+    WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream';
     TavilyApiKey?: string;
     SerperApiKey?: string;
     SerpApiKey?: string;
+    SpecStreamApiKey?: string;
   };
 }
 
@@ -338,6 +340,15 @@ async function searchMovieInfo(
           .join('\n')
           .slice(0, 1000);
       }
+    } else if (provider === 'specstream' && aiConfig.SpecStreamApiKey) {
+      const data = await searchSpecStream(
+        `${movieName} 影评 评价`,
+        aiConfig.SpecStreamApiKey
+      );
+      searchResults = data.sources
+        .map((r) => r.snippet)
+        .join('\n')
+        .slice(0, 1000);
     }
 
     return searchResults;

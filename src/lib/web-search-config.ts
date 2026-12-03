@@ -3,7 +3,8 @@ export type WebSearchProvider =
   | 'tavily'
   | 'serper'
   | 'serpapi'
-  | 'bing';
+  | 'bing'
+  | 'specstream';
 
 export interface WebSearchConfig {
   EnableWebSearch?: boolean;
@@ -11,6 +12,7 @@ export interface WebSearchConfig {
   TavilyApiKey?: string;
   SerperApiKey?: string;
   SerpApiKey?: string;
+  SpecStreamApiKey?: string;
 }
 
 /** Keep explicit choices and existing credentials ahead of the no-key default. */
@@ -39,6 +41,8 @@ export function resolveWebSearch(config: WebSearchConfig) {
       ? config.SerperApiKey
       : provider === 'serpapi'
       ? config.SerpApiKey
+      : provider === 'specstream'
+      ? config.SpecStreamApiKey
       : '';
   if (provider !== 'parallel' && provider !== 'bing' && !apiKey) {
     return undefined;

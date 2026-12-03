@@ -384,6 +384,7 @@ export async function POST(request: NextRequest) {
         tavilyApiKey: aiConfig.TavilyApiKey,
         serperApiKey: aiConfig.SerperApiKey,
         serpApiKey: aiConfig.SerpApiKey,
+        specStreamApiKey: aiConfig.SpecStreamApiKey,
         // TMDB 配置
         tmdbApiKey: adminConfig.SiteConfig.TMDBApiKey,
         tmdbProxy: adminConfig.SiteConfig.TMDBProxy,

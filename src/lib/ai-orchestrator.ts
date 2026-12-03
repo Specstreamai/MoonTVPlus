@@ -8,6 +8,7 @@ import { fetchDoubanData as fetchDoubanAPI } from '@/lib/douban';
 import { getNextApiKey } from '@/lib/tmdb.client';
 import { normalizeApiBaseUrl } from '@/lib/url';
 import { callParallelSearch, createSearchContext, SearchContext } from '@/lib/parallel-search';
+import { searchSpecStream } from '@/lib/specstream-search';
 import { resolveWebSearch } from '@/lib/web-search-config';
 import { parseStringPromise } from 'xml2js';
 
@@ -141,7 +142,7 @@ function extractEntities(message: string): Array<{ type: string; value: string }
  */
 export async function fetchWebSearch(
   query: string,
-  provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing',
+  provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream',
   apiKey: string,
   searchContext = createSearchContext()
 ): Promise<any> {
@@ -218,6 +219,8 @@ export async function fetchWebSearch(
           pubDate: item.pubDate?.[0] || '',
         })),
       };
+    } else if (provider === 'specstream') {
+      return await searchSpecStream(query, apiKey, 5, searchContext.signal);
     }
   } catch (error) {
     console.error('Web search error:', error);
@@ -328,7 +331,7 @@ export async function fetchTMDBData(
  */
 export function formatSearchResults(
   results: any,
-  provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing'
+  provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream'
 ): string {
   if (!results) return '';
   if (provider === 'parallel') return typeof results.text === 'string' ? results.text : '';
@@ -372,6 +375,17 @@ export function formatSearchResults(
 摘要: ${r.snippet}
 来源: ${r.link}
 时间: ${r.pubDate || '未知'}
+`
+        )
+        .join('\n');
+    } else if (provider === 'specstream' && results.sources) {
+      return results.sources
+        .map(
+          (r: any) => `
+标题: ${r.title}
+摘要: ${r.snippet}
+来源: ${r.url}
+时间: ${r.published || '未知'}
 `
         )
         .join('\n');
@@ -560,10 +574,11 @@ export async function orchestrateDataSources(
   context?: VideoContext,
   config?: {
     enableWebSearch: boolean;
-    webSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing';
+    webSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream';
     tavilyApiKey?: string;
     serperApiKey?: string;
     serpApiKey?: string;
+    specStreamApiKey?: string;
     searchContext?: SearchContext;
     // TMDB 配置
     tmdbApiKey?: string;
@@ -583,6 +598,7 @@ export async function orchestrateDataSources(
     TavilyApiKey: config?.tavilyApiKey,
     SerperApiKey: config?.serperApiKey,
     SerpApiKey: config?.serpApiKey,
+    SpecStreamApiKey: config?.specStreamApiKey,
   });
   const searchContext = config?.searchContext ?? createSearchContext();
   let intent: IntentAnalysisResult;

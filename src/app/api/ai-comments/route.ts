@@ -168,6 +168,7 @@ export async function GET(request: NextRequest) {
             TavilyApiKey: aiConfig.TavilyApiKey,
             SerperApiKey: aiConfig.SerperApiKey,
             SerpApiKey: aiConfig.SerpApiKey,
+            SpecStreamApiKey: aiConfig.SpecStreamApiKey,
           },
         });
 

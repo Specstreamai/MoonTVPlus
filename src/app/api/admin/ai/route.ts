@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
       TavilyApiKey,
       SerperApiKey,
       SerpApiKey,
+      SpecStreamApiKey,
       EnableNewMode,
       NewProtocol,
       MaxContext,
@@ -94,10 +95,11 @@ export async function POST(request: NextRequest) {
       DecisionCustomBaseURL?: string;
       DecisionCustomModel?: string;
       EnableWebSearch: boolean;
-      WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing';
+      WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream';
       TavilyApiKey?: string;
       SerperApiKey?: string;
       SerpApiKey?: string;
+      SpecStreamApiKey?: string;
       EnableNewMode?: boolean;
       NewProtocol?: 'openai-completions' | 'openai-responses' | 'claude';
       MaxContext?: number;
@@ -139,10 +141,11 @@ export async function POST(request: NextRequest) {
       (DecisionCustomBaseURL !== undefined && typeof DecisionCustomBaseURL !== 'string') ||
       (DecisionCustomModel !== undefined && typeof DecisionCustomModel !== 'string') ||
       typeof EnableWebSearch !== 'boolean' ||
-      (WebSearchProvider !== undefined && !['parallel', 'tavily', 'serper', 'serpapi', 'bing'].includes(WebSearchProvider)) ||
+      (WebSearchProvider !== undefined && !['parallel', 'tavily', 'serper', 'serpapi', 'bing', 'specstream'].includes(WebSearchProvider)) ||
       (TavilyApiKey !== undefined && typeof TavilyApiKey !== 'string') ||
       (SerperApiKey !== undefined && typeof SerperApiKey !== 'string') ||
       (SerpApiKey !== undefined && typeof SerpApiKey !== 'string') ||
+      (SpecStreamApiKey !== undefined && typeof SpecStreamApiKey !== 'string') ||
       (EnableNewMode !== undefined && typeof EnableNewMode !== 'boolean') ||
       (NewProtocol !== undefined &&
         !['openai-completions', 'openai-responses', 'claude'].includes(NewProtocol)) ||
@@ -203,6 +206,7 @@ export async function POST(request: NextRequest) {
       TavilyApiKey,
       SerperApiKey,
       SerpApiKey,
+      SpecStreamApiKey,
       EnableNewMode,
       NewProtocol,
       MaxContext,

@@ -278,10 +278,11 @@ export interface AdminConfig {
     DecisionCustomModel?: string;
     // 联网搜索配置
     EnableWebSearch: boolean; // 是否启用联网搜索
-    WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing'; // 搜索服务提供商
+    WebSearchProvider?: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream'; // 搜索服务提供商
     TavilyApiKey?: string; // Tavily API密钥
     SerperApiKey?: string; // Serper.dev API密钥
     SerpApiKey?: string; // SerpAPI密钥
+    SpecStreamApiKey?: string; // SpecStream API密钥
     // 新版工具式调用配置
     EnableNewMode?: boolean; // 是否启用新版工具式调用（LLM 工具/function-calling），默认 true
     NewProtocol?: 'openai-completions' | 'openai-responses' | 'claude'; // 新版协议，默认 openai-completions

@@ -109,7 +109,7 @@ interface ProviderAdapter {
 /** 新版模式可用的数据源凭据（由路由从 AIConfig 组装） */
 export interface ToolDataSources {
   webSearch?: {
-    provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing';
+    provider: 'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream';
     apiKey: string;
   };
   tmdb?: {

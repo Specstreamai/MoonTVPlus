@@ -16820,11 +16820,12 @@ const AIConfigComponent = ({
   // 联网搜索配置
   const [enableWebSearch, setEnableWebSearch] = useState(false);
   const [webSearchProvider, setWebSearchProvider] = useState<
-    'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing'
+    'parallel' | 'tavily' | 'serper' | 'serpapi' | 'bing' | 'specstream'
   >('parallel');
   const [tavilyApiKey, setTavilyApiKey] = useState('');
   const [serperApiKey, setSerperApiKey] = useState('');
   const [serpApiKey, setSerpApiKey] = useState('');
+  const [specStreamApiKey, setSpecStreamApiKey] = useState('');
 
   // 新版工具式调用配置
   const [enableNewMode, setEnableNewMode] = useState(true);
@@ -16873,6 +16874,7 @@ const AIConfigComponent = ({
       setTavilyApiKey(config.AIConfig.TavilyApiKey || '');
       setSerperApiKey(config.AIConfig.SerperApiKey || '');
       setSerpApiKey(config.AIConfig.SerpApiKey || '');
+      setSpecStreamApiKey(config.AIConfig.SpecStreamApiKey || '');
       setEnableNewMode(config.AIConfig.EnableNewMode ?? true);
       setNewProtocol(config.AIConfig.NewProtocol || 'openai-completions');
       setOpenaiApiKey(config.AIConfig.OpenAIApiKey || '');
@@ -16919,6 +16921,7 @@ const AIConfigComponent = ({
             TavilyApiKey: tavilyApiKey,
             SerperApiKey: serperApiKey,
             SerpApiKey: serpApiKey,
+            SpecStreamApiKey: specStreamApiKey,
             EnableNewMode: enableNewMode,
             NewProtocol: newProtocol,
             MaxContext: maxContext,
@@ -17346,6 +17349,7 @@ const AIConfigComponent = ({
                 <option value='tavily'>Tavily</option>
                 <option value='serper'>Serper.dev</option>
                 <option value='serpapi'>SerpAPI</option>
+                <option value='specstream'>SpecStream</option>
                 <option value='bing'>Bing RSS（免费，无需 API Key）</option>
               </select>
             </div>
@@ -17430,6 +17434,32 @@ const AIConfigComponent = ({
                     serpapi.com
                   </a>{' '}
                   注册获取
+                </p>
+              </div>
+            )}
+
+            {webSearchProvider === 'specstream' && (
+              <div>
+                <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
+                  SpecStream API Key
+                </label>
+                <input
+                  type='password'
+                  value={specStreamApiKey}
+                  onChange={(e) => setSpecStreamApiKey(e.target.value)}
+                  placeholder='your-specstream-key'
+                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                />
+                <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
+                  在{' '}
+                  <a
+                    href='https://specstream.ai'
+                    target='_blank'
+                    className='text-blue-600 hover:underline'
+                  >
+                    specstream.ai
+                  </a>{' '}
+                  注册获取，使用 Fast 模式搜索
                 </p>
               </div>
             )}
